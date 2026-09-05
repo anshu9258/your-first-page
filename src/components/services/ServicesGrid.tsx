@@ -12,7 +12,7 @@ export function ServicesGrid() {
             Everything it takes to be found online.
           </h2>
           <p className="max-w-[52ch] text-[16.5px] text-slate">
-            Design, development, and marketing under one roof — so the website and the strategy
+            Design, development and marketing under one roof so the website and the strategy
             behind it are never working against each other.
           </p>
         </Reveal>

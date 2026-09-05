@@ -7,7 +7,7 @@ import { site } from "@/data/site";
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Your First Page is a Gorakhpur-based team with 10+ years of experience in website development, SEO, and digital marketing.",
+    "Your First Page is a Gorakhpur based team with 10+ years of experience in website development, SEO and digital marketing.",
   alternates: { canonical: "/about-us" },
 };
 
@@ -18,11 +18,11 @@ const journey = [
   },
   {
     title: "What we do",
-    body: "We work across website development, SEO, and digital marketing — helping startups, small businesses, and larger enterprises build a presence that actually brings in customers.",
+    body: "We work across website development, SEO, and digital marketing helping startups, small businesses, and larger enterprises build a presence that actually brings in customers.",
   },
   {
     title: "How we work",
-    body: "Affordable, customised solutions rather than one-size-fits-all packages — and long-term support after launch, not a handoff the day the site goes live.",
+    body: "Affordable, customised solutions rather than one size fits all packages and long-term support after launch not a handoff the day the site goes live.",
   },
 ];
 

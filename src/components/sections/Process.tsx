@@ -11,7 +11,7 @@ export function Process() {
             From first call to first page.
           </h2>
           <p className="max-w-[52ch] text-[16.5px] text-[#B7BECC]">
-            A straightforward process, built so you always know what&apos;s happening with your
+            A straightforward process built so you always know what&apos;s happening with your
             project and why.
           </p>
         </Reveal>

@@ -62,13 +62,13 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
         >
           {/* Menu content */}
           <motion.div
-            className="flex min-h-full flex-col justify-center px-6 pb-10 pt-28 sm:px-10"
+  className="flex min-h-full flex-col items-center justify-center px-6 pb-10 pt-28 text-center sm:px-10"
             initial={{ y: -30, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: -20, opacity: 0 }}
             transition={{ duration: 0.35, ease: EASE }}
           >
-            <ul className="space-y-1">
+            <ul className="w-full space-y-2">
               {navLinks.map((link, i) => (
                 <li key={link.href} className="overflow-hidden">
                   <motion.div
@@ -98,7 +98,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
                 duration: 0.3,
                 ease: EASE,
               }}
-              className="mt-10 border-t border-white/10 pt-6"
+              className="mt-10 w-full max-w-sm border-t border-white/10 pt-6 text-center"
             >
               <p className="text-sm leading-6 text-amber-soft">
                 {site.phone}

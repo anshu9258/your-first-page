@@ -6,7 +6,7 @@ import { EASE, staggerContainer, wordReveal } from "@/components/animations/vari
 
 const headlineLines = [["Your business,"], ["found on the"], ["first page."]];
 
-const tags = ["Web Development", "SEO", "Google Ads", "Social Media", "Google Business Profile"];
+const tags = ["Web Development", "SEO", "Google Ads", "Social Media", "Google Business Profile", "Cinematic Video Ads"];
 
 export function Hero() {
   return (
@@ -18,7 +18,7 @@ export function Hero() {
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6 }}
         >
-          Website development &amp; digital growth — Gorakhpur
+          Website development &amp; digital growth
         </motion.p>
 
         <motion.h1
@@ -42,8 +42,8 @@ export function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: EASE, delay: 0.5 }}
         >
-          We build fast, SEO-ready websites and run the marketing that gets Gorakhpur businesses
-          discovered, called, and chosen — over 10 years doing it locally.
+          We build fast SEO ready websites and run the marketing that gets Gorakhpur businesses
+          discovered called and chosen over 10 years doing it locally.
         </motion.p>
 
         <motion.div

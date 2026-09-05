@@ -7,6 +7,7 @@ import {
   PenTool,
   Palette,
   TrendingUp,
+  Clapperboard,
 } from "lucide-react";
 import type { Service } from "@/types";
 
@@ -263,7 +264,47 @@ export const services: Service[] = [
       "Full-service digital marketing in Gorakhpur — SEO, social media, and paid ads working from one coherent strategy.",
     faq: [],
   },
+    {
+    id: "cinematic-video-ads",
+    slug: "cinematic-video-ads",
+    title: "Cinematic Video Ads",
+    shortDescription:
+      "High-impact cinematic video ads designed to capture attention and make your brand stand out.",
+    description:
+      "We create cinematic video ads that combine strong visuals, storytelling, and strategic messaging to make your brand memorable. From social media campaigns to product promotions, we create videos designed to capture attention and communicate your value in seconds.",
+    icon: Clapperboard,
+    features: [
+      "Cinematic brand videos",
+      "Product & service advertisements",
+      "Social media video ads",
+      "Reels & short-form commercials",
+      "Promotional videos",
+      "Creative concepts & storytelling",
+    ],
+    benefits: [
+      "Stronger visual impact that captures attention",
+      "Professional video creatives for your brand",
+      "Content designed for social media and digital campaigns",
+      "Storytelling that communicates your message quickly",
+    ],
+    seoTitle: "Cinematic Video Ads in Gorakhpur | Your First Page",
+    seoDescription:
+      "Cinematic video ads and promotional video production in Gorakhpur for brands, products, social media, and digital advertising.",
+    faq: [
+      {
+        question: "What type of video ads do you create?",
+        answer:
+          "We create cinematic brand videos, product and service advertisements, social media ads, promotional videos, reels, and other short-form video creatives based on your campaign goals.",
+      },
+      {
+        question: "Can you create videos specifically for Instagram and Facebook?",
+        answer:
+          "Yes. We can create video ads in formats suited for platforms such as Instagram, Facebook, and YouTube, with the creative direction adapted to the platform and audience.",
+      },
+    ],
+  },
 ];
+
 
 export function getServiceBySlug(slug: string): Service | undefined {
   return services.find((s) => s.slug === slug);
