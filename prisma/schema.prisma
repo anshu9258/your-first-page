@@ -1,0 +1,61 @@
+// Prisma schema for Your First Page.
+//
+// Static marketing content (service descriptions, process steps) stays in
+// src/data/*.ts and does not need a database. These models exist for the
+// content that genuinely benefits from dynamic management: incoming leads,
+// and — once real ones exist — testimonials and portfolio items.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model ContactSubmission {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  phone     String
+  message   String   @db.Text
+  source    String? // e.g. "homepage", "services/seo" — which page the form was on
+  ipHash    String? // hashed IP for basic abuse/rate-limit tracking, never store raw IP
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+model Testimonial {
+  id         String   @id @default(cuid())
+  authorName String
+  company    String?
+  quote      String   @db.Text
+  serviceTag String? // e.g. "seo", "social-media-marketing" — links testimonial to a service
+  isPublished Boolean @default(false) // require explicit review before it appears on the site
+  createdAt  DateTime @default(now())
+}
+
+model PortfolioProject {
+  id          String   @id @default(cuid())
+  title       String
+  client      String?
+  industry    String?
+  services    String[] // slugs referencing src/data/services.ts
+  description String   @db.Text
+  imageUrl    String?
+  resultsNote String?  @db.Text // only ever populated with verified results
+  caseStudyUrl String?
+  isPublished Boolean  @default(false)
+  createdAt   DateTime @default(now())
+}
+
+model Faq {
+  id        String   @id @default(cuid())
+  question  String
+  answer    String   @db.Text
+  category  String? // e.g. "seo", "general", "pricing"
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+}
