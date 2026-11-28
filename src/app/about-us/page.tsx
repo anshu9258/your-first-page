@@ -5,9 +5,11 @@ import { CtaBand } from "@/components/sections/CtaBand";
 import { site } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "About Us",
+  title: {
+    absolute: "About Your First Page | Top Digital Marketing Agency in Gorakhpur",
+  },
   description:
-    "Your First Page is a Gorakhpur based team with 10+ years of experience in website development, SEO and digital marketing.",
+    "Learn about Your First Page, a results-driven web design and SEO agency based in Gorakhpur helping local businesses dominate Google search.",
   alternates: { canonical: "/about-us" },
 };
 

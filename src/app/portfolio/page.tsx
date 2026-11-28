@@ -5,8 +5,11 @@ import { CtaBand } from "@/components/sections/CtaBand";
 import { prisma } from "@/lib/prisma";
 
 export const metadata: Metadata = {
-  title: "Portfolio",
-  description: "Recent work from Your First Page — Gorakhpur website development and digital marketing projects.",
+  title: {
+    absolute: "Our Work & Website Design Portfolio | Your First Page Gorakhpur",
+  },
+  description:
+    "Check out live websites, SEO rankings, and digital marketing projects delivered by Your First Page for businesses in Gorakhpur and across India.",
   alternates: { canonical: "/portfolio" },
 };
 

@@ -35,9 +35,9 @@ export const services: Service[] = [
       "Clean code that's easy to maintain and extend",
       "Built with search visibility in mind from the start",
     ],
-    seoTitle: "Website Development in Gorakhpur | Your First Page",
+    seoTitle: "Best Website Development Company in Gorakhpur",
     seoDescription:
-      "Custom, responsive, SEO-ready website development in Gorakhpur. From business sites to e-commerce, built to load fast and convert.",
+      "Get a fast, mobile-friendly, SEO-ready website in Gorakhpur with Your First Page. Custom business websites & e-commerce solutions. Contact us for a free quote!",
     faq: [
       {
         question: "How long does a website take to build?",
@@ -79,9 +79,9 @@ export const services: Service[] = [
       "A technical foundation search engines can actually crawl and understand",
       "Clear reporting on what's changing and why",
     ],
-    seoTitle: "SEO Services in Gorakhpur | Your First Page",
+    seoTitle: "Best SEO Company & Services in Gorakhpur",
     seoDescription:
-      "On-page, off-page, local and technical SEO services in Gorakhpur. A strategic, data-driven approach to ranking higher on Google.",
+      "Rank #1 on Google with Your First Page, the leading SEO agency in Gorakhpur. Expert Local SEO, GMB optimization, technical & on-page SEO. Get a free SEO audit!",
     faq: [
       {
         question: "How long until I see SEO results?",
@@ -118,9 +118,9 @@ export const services: Service[] = [
       "Ongoing testing to improve performance over time",
       "Clear reporting on reach and engagement",
     ],
-    seoTitle: "Social Media Ads in Gorakhpur | Your First Page",
+    seoTitle: "Social Media Marketing & Meta Ads Agency in Gorakhpur",
     seoDescription:
-      "Facebook and Instagram advertising and social media management in Gorakhpur, built around engagement and lead generation.",
+      "Generate quality leads and grow your brand with Your First Page, Gorakhpur's top social media marketing & Facebook/Instagram ads agency. Book a free consultation!",
     faq: [
       {
         question: "Which platforms do you recommend?",
@@ -156,7 +156,7 @@ export const services: Service[] = [
       "Budget directed toward keywords that convert",
       "Full visibility into what your ad spend is producing",
     ],
-    seoTitle: "Google Ads & PPC Management in Gorakhpur | Your First Page",
+    seoTitle: "Google Ads & PPC Management in Gorakhpur",
     seoDescription:
       "Google Ads and PPC campaign management in Gorakhpur — built for qualified leads, with transparent reporting.",
     faq: [
@@ -188,7 +188,7 @@ export const services: Service[] = [
       "A stronger first impression for local customers",
       "A profile that stays active and current",
     ],
-    seoTitle: "Google Business Profile / GMB Services in Gorakhpur | Your First Page",
+    seoTitle: "Google Business Profile / GMB Services in Gorakhpur",
     seoDescription:
       "Google Business Profile setup and optimisation in Gorakhpur — built for local search visibility and stronger first impressions.",
     faq: [
@@ -218,7 +218,7 @@ export const services: Service[] = [
       "Copy that reflects your brand voice, not generic filler",
       "A stronger case for search engines to trust and rank your site",
     ],
-    seoTitle: "SEO Content Writing in Gorakhpur | Your First Page",
+    seoTitle: "SEO Content Writing in Gorakhpur",
     seoDescription:
       "SEO-optimised website and blog content writing in Gorakhpur, built around clarity and real search intent.",
     faq: [],
@@ -236,7 +236,7 @@ export const services: Service[] = [
       "A consistent, professional look across every touchpoint",
       "A logo built to work at any size, from favicon to signage",
     ],
-    seoTitle: "Logo Design in Gorakhpur | Your First Page",
+    seoTitle: "Logo Design in Gorakhpur",
     seoDescription:
       "Custom logo and brand identity design in Gorakhpur — professional, distinctive, and consistent across every platform.",
     faq: [],
@@ -259,7 +259,7 @@ export const services: Service[] = [
       "One coherent plan instead of disconnected tactics",
       "Clearer visibility into what's actually driving leads",
     ],
-    seoTitle: "Digital Marketing Agency in Gorakhpur | Your First Page",
+    seoTitle: "Digital Marketing Agency in Gorakhpur",
     seoDescription:
       "Full-service digital marketing in Gorakhpur — SEO, social media, and paid ads working from one coherent strategy.",
     faq: [],
@@ -287,7 +287,7 @@ export const services: Service[] = [
       "Content designed for social media and digital campaigns",
       "Storytelling that communicates your message quickly",
     ],
-    seoTitle: "Cinematic Video Ads in Gorakhpur | Your First Page",
+    seoTitle: "Cinematic Video Ads in Gorakhpur",
     seoDescription:
       "Cinematic video ads and promotional video production in Gorakhpur for brands, products, social media, and digital advertising.",
     faq: [

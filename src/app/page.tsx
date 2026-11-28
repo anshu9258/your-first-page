@@ -8,9 +8,11 @@ import { CtaBand } from "@/components/sections/CtaBand";
 import { ContactSection } from "@/components/sections/ContactSection";
 
 export const metadata: Metadata = {
-  title: "Website Development in Gorakhpur | SEO & Social Media Ads",
+  title: {
+    absolute: "Website Development & SEO Company in Gorakhpur | Your First Page",
+  },
   description:
-    "Website development in Gorakhpur made easy with Your First Page. Professional websites, SEO, and social media ads that grow your business.",
+    "Grow your business with Your First Page, Gorakhpur's trusted digital marketing agency. Custom websites, Local SEO & Google Ads. Call for a free audit!",
   alternates: { canonical: "/" },
 };
 

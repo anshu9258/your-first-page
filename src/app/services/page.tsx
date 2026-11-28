@@ -5,9 +5,9 @@ import { CtaBand } from "@/components/sections/CtaBand";
 import { services } from "@/data/services";
 
 export const metadata: Metadata = {
-  title: "Services",
+  title: "Digital Marketing, Web Development & SEO Services in Gorakhpur",
   description:
-    "Website development, SEO, social media marketing, Google Ads, and more — digital services for businesses in Gorakhpur.",
+    "Explore full-stack digital marketing services in Gorakhpur by Your First Page—Website Development, Local SEO, Google Ads, and Social Media Management.",
   alternates: { canonical: "/services" },
 };
 

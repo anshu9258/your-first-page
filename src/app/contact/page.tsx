@@ -3,9 +3,11 @@ import { Reveal } from "@/components/animations/Reveal";
 import { ContactSection } from "@/components/sections/ContactSection";
 
 export const metadata: Metadata = {
-  title: "Contact",
+  title: {
+    absolute: "Contact Your First Page | Digital Marketing & Web Agency in Gorakhpur",
+  },
   description:
-    "Get in touch with Your First Page for website development, SEO, and digital marketing in Gorakhpur.",
+    "Get in touch with Your First Page in Gorakhpur for website development, SEO, and Google Business Profile management. Call or visit our office today.",
   alternates: { canonical: "/contact" },
 };
 
