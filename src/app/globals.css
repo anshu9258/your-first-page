@@ -16,3 +16,9 @@ body {
     scroll-behavior: auto;
   }
 }
+
+/* Reviews slider: progress bar that also drives auto-advance */
+@keyframes review-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}

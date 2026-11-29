@@ -1,9 +1,14 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { FaFacebookF, FaInstagram, FaYoutube } from "react-icons/fa6";
 import { navLinks, site } from "@/data/site";
 
 export function Footer() {
+  const isDubai = usePathname().startsWith("/dubai");
+
   return (
     <footer className="bg-ink py-16 pb-8 text-[#B7BECC]">
       <div className="mx-auto max-w-content px-8">
@@ -26,8 +31,9 @@ export function Footer() {
             </Link>
 
             <p className="mt-3.5 max-w-[32ch] text-sm text-[#8A93A4]">
-              Website development, SEO, and digital marketing for businesses
-              in Gorakhpur, Uttar Pradesh.
+              {isDubai
+                ? "Website development, SEO, and digital marketing for businesses in Dubai, UAE."
+                : "Website development, SEO, and digital marketing for businesses in Gorakhpur, Uttar Pradesh."}
             </p>
           </div>
 
@@ -75,6 +81,16 @@ export function Footer() {
                   {site.email}
                 </a>
               </li>
+
+              {!isDubai && (
+                <li>
+                  <address className="text-sm not-italic leading-relaxed">
+                    {site.address.line1}, {site.address.line2},
+                    <br />
+                    {site.address.city}, {site.address.state} {site.address.postalCode}
+                  </address>
+                </li>
+              )}
             </ul>
           </div>
 
@@ -134,7 +150,9 @@ export function Footer() {
             © {new Date().getFullYear()} Your First Page. All rights reserved.
           </span>
 
-          <span>Gorakhpur, Uttar Pradesh, India</span>
+          <span>
+            {isDubai ? "Dubai, United Arab Emirates" : "Gorakhpur, Uttar Pradesh, India"}
+          </span>
         </div>
       </div>
     </footer>

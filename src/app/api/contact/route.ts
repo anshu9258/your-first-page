@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { contactFormSchema } from "@/lib/validations";
 import { hashIp, isRateLimited } from "@/lib/rate-limit";
 import { prisma } from "@/lib/prisma";
+import { notifyLeadOnWhatsApp } from "@/lib/whatsapp-notify";
 import { Resend } from "resend";
 const resend = new Resend(process.env.RESEND_API_KEY);
 export async function POST(req: NextRequest) {
@@ -59,6 +60,9 @@ const { error: emailError } = await resend.emails.send({
 if (emailError) {
   console.error("Contact email failed:", emailError);
 }
+
+// Also ping the owner on WhatsApp (does nothing unless configured; never throws).
+await notifyLeadOnWhatsApp({ name, email, phone, message, source });
 
 return NextResponse.json({ message: "Received." }, { status: 200 });
   } catch (error) {

@@ -7,6 +7,7 @@ import { useScrolled } from "@/hooks/useScrolled";
 import { navLinks } from "@/data/site";
 import { MobileMenu } from "@/components/navigation/MobileMenu";
 import { Button } from "@/components/ui/Button";
+import { RegionSwitcher } from "@/components/layout/RegionSwitcher";
 
 export function Header() {
   const scrolled = useScrolled();
@@ -58,7 +59,10 @@ export function Header() {
           </ul>
 
           {/* RIGHT SIDE */}
-          <div className="flex items-center gap-4 sm:gap-7">
+          <div className="flex items-center gap-3 sm:gap-7">
+
+            {/* REGION SWITCHER */}
+            <RegionSwitcher className="scale-90 sm:scale-100" />
 
             {/* DESKTOP CTA */}
             <Button
