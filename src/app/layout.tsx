@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Archivo, Inter } from "next/font/google";
+import localFont from "next/font/local";
 import { MotionConfig } from "motion/react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -7,16 +7,25 @@ import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { site } from "@/data/site";
 import "./globals.css";
 
-const archivo = Archivo({
-  subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
+// Fonts are bundled in src/fonts (SIL Open Font License) instead of fetched from
+// Google at build time, so the build works on servers without Google access.
+const archivo = localFont({
+  src: [
+    { path: "../fonts/archivo-latin-500-normal.woff2", weight: "500", style: "normal" },
+    { path: "../fonts/archivo-latin-600-normal.woff2", weight: "600", style: "normal" },
+    { path: "../fonts/archivo-latin-700-normal.woff2", weight: "700", style: "normal" },
+    { path: "../fonts/archivo-latin-800-normal.woff2", weight: "800", style: "normal" },
+  ],
   variable: "--font-archivo",
   display: "swap",
 });
 
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+const inter = localFont({
+  src: [
+    { path: "../fonts/inter-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/inter-latin-500-normal.woff2", weight: "500", style: "normal" },
+    { path: "../fonts/inter-latin-600-normal.woff2", weight: "600", style: "normal" },
+  ],
   variable: "--font-inter",
   display: "swap",
 });

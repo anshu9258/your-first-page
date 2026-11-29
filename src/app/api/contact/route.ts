@@ -4,7 +4,13 @@ import { hashIp, isRateLimited } from "@/lib/rate-limit";
 import { prisma } from "@/lib/prisma";
 import { notifyLeadOnWhatsApp } from "@/lib/whatsapp-notify";
 import { Resend } from "resend";
-const resend = new Resend(process.env.RESEND_API_KEY);
+
+// Created on first use, not at import time, so the build and server start
+// don't crash when RESEND_API_KEY isn't available.
+function getResend() {
+  const key = process.env.RESEND_API_KEY;
+  return key ? new Resend(key) : null;
+}
 export async function POST(req: NextRequest) {
   try {
     const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
@@ -39,12 +45,17 @@ export async function POST(req: NextRequest) {
   data: { name, email, phone, message, source, ipHash: ipKey },
 });
 
-const { error: emailError } = await resend.emails.send({
-  from: "Your First Page <info@yourfirstpage.in>",
-  to: [process.env.CONTACT_EMAIL!],
-  subject: `New website enquiry from ${name}`,
-  replyTo: email,
-  html: `
+const resend = getResend();
+if (!resend || !process.env.CONTACT_EMAIL) {
+  console.error("Contact email skipped: RESEND_API_KEY or CONTACT_EMAIL is not set.");
+} else {
+  try {
+    const { error: emailError } = await resend.emails.send({
+      from: "Your First Page <info@yourfirstpage.in>",
+      to: [process.env.CONTACT_EMAIL],
+      subject: `New website enquiry from ${name}`,
+      replyTo: email,
+      html: `
     <h2>New Website Enquiry</h2>
 
     <p><strong>Name:</strong> ${name}</p>
@@ -55,10 +66,14 @@ const { error: emailError } = await resend.emails.send({
     <h3>Message</h3>
     <p>${message.replace(/\n/g, "<br />")}</p>
   `,
-});
+    });
 
-if (emailError) {
-  console.error("Contact email failed:", emailError);
+    if (emailError) {
+      console.error("Contact email failed:", emailError);
+    }
+  } catch (emailFailure) {
+    console.error("Contact email failed:", emailFailure);
+  }
 }
 
 // Also ping the owner on WhatsApp (does nothing unless configured; never throws).
