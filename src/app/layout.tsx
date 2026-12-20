@@ -4,6 +4,7 @@ import { MotionConfig } from "motion/react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
+import { ChatBot } from "@/components/layout/ChatBot";
 import { site } from "@/data/site";
 import "./globals.css";
 
@@ -87,6 +88,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
           <Footer />
           <WhatsAppButton />
+          <ChatBot />
         </MotionConfig>
       </body>
     </html>

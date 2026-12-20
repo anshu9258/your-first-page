@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { contactFormSchema } from "@/lib/validations";
+import { site } from "@/data/site";
 
 type Status = "idle" | "loading" | "success" | "error";
 
@@ -45,6 +46,25 @@ export function ContactForm({ source = "unknown" }: ContactFormProps) {
       return;
     }
 
+    // Temporary safety net: also hand every lead to WhatsApp so none are lost while
+    // email/WhatsApp alerts are being configured. Opened synchronously (inside the
+    // submit click) so browsers don't block it as a popup.
+    let whatsappTab: Window | null = null;
+    let whatsappUrl: string | null = null;
+    if (!parsed.data.company) {
+      const lead = parsed.data;
+      const text = [
+        "New website enquiry",
+        `Name: ${lead.name}`,
+        `Phone: ${lead.phone}`,
+        `Email: ${lead.email}`,
+        `Source: ${source}`,
+        `Message: ${lead.message}`,
+      ].join("\n");
+      whatsappUrl = `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(text)}`;
+      whatsappTab = window.open(whatsappUrl, "_blank");
+    }
+
     setStatus("loading");
     try {
       const res = await fetch("/api/contact", {
@@ -59,8 +79,17 @@ export function ContactForm({ source = "unknown" }: ContactFormProps) {
       }
 
       setStatus("success");
-form.reset();
+      form.reset();
+      // Popup was blocked: send this tab to WhatsApp instead.
+      if (whatsappUrl && !whatsappTab) window.location.href = whatsappUrl;
     } catch (err) {
+      // The lead was still handed to WhatsApp above, so don't show a failure.
+      if (whatsappUrl) {
+        setStatus("success");
+        form.reset();
+        if (!whatsappTab) window.location.href = whatsappUrl;
+        return;
+      }
       setStatus("error");
       setErrorMessage(err instanceof Error ? err.message : "Something went wrong. Please try again.");
     }
@@ -110,7 +139,7 @@ form.reset();
               exit={{ opacity: 0 }}
               className="text-[#2E7D4F]"
             >
-              Thanks — we&apos;ll get back to you shortly.
+              Thanks! Please send the pre-filled message on WhatsApp that just opened, and we&apos;ll get back to you shortly.
             </motion.p>
           )}
           {status === "error" && (
